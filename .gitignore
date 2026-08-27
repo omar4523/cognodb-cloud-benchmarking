@@ -23,3 +23,6 @@ temp_*.csv
 
 # Results & temporary files
 *.log
+
+# Editor
+.vscode/
