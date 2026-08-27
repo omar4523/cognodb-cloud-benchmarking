@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Memgraph In-Memory Graph DB (Strictly Capped at 0.5 CPU / 256MB RAM)
+  memgraph:
+    image: memgraph/memgraph:latest
+    container_name: benchmark-memgraph
+    ports:
+      - "7688:7687"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+    restart: unless-stopped
+
+  # Neo4j Community (Capped at 0.5 CPU / 512MB RAM)
+  neo4j:
+    image: neo4j:5.18-community
+    container_name: benchmark-neo4j
+    ports:
+      - "7687:7687"
+      - "7474:7474"
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_server_memory_pagecache_size=128M
+      - NEO4J_server_memory_heap_initial__size=128M
+      - NEO4J_server_memory_heap_max__size=256M
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+    restart: unless-stopped
+
+  # ArangoDB Multi-Model Graph DB (Capped at 0.5 CPU / 256MB RAM)
+  arangodb:
+    image: arangodb:latest
+    container_name: benchmark-arangodb
+    ports:
+      - "8529:8529"
+    environment:
+      - ARANGO_ROOT_PASSWORD=rootpassword
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+    restart: unless-stopped

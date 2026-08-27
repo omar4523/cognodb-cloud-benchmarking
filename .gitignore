@@ -1,0 +1,25 @@
+# Environment variables & secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Databases & local storage
+kuzu_benchmark_db/
+kuzu_benchmark_db
+duckdb_benchmark.db
+duckdb_benchmark.db.wal
+data/raw/
+*.zip
+*.tar.gz
+temp_*.csv
+
+# Results & temporary files
+*.log

@@ -1,0 +1,5 @@
+from benchmark.workloads.ingestion import run_ingestion_workload
+from benchmark.workloads.traversal import run_traversal_workload
+from benchmark.workloads.lookup import run_lookup_workload
+from benchmark.workloads.aggregation import run_aggregation_workload
+from benchmark.workloads.mixed import run_mixed_workload
