@@ -24,11 +24,12 @@ BENCHMARK_CONFIG = {
 }
 
 # Database Configurations (All strictly capped at 256MB RAM / 0.5-1 vCPU for fairness)
+# All credentials and URIs are loaded from environment variables (.env)
 DB_CONFIGS = {
     "cognodb": {
         "name": "CognoDB Cloud",
         "type": "cloud",
-        "uri": os.getenv("COGNODB_URI", "bolt+s://db-53facbce.bravo.databases.cognodb.com"),
+        "uri": os.getenv("COGNODB_URI", ""),
         "user": os.getenv("COGNODB_USER", "cognodb"),
         "password": os.getenv("COGNODB_PASSWORD", ""),
         "tier": "c0 (Free Tier)",
@@ -63,7 +64,7 @@ DB_CONFIGS = {
         "type": "cloud/local",
         "uri": os.getenv("NEO4J_URI", "bolt://localhost:7687"),
         "user": os.getenv("NEO4J_USER", "neo4j"),
-        "password": os.getenv("NEO4J_PASSWORD", "password"),
+        "password": os.getenv("NEO4J_PASSWORD", ""),
         "tier": "AuraDB Free / Capped",
         "specs": "0.5 - 1 vCPU, 512 MB RAM, Native Cypher",
     },
@@ -81,7 +82,7 @@ DB_CONFIGS = {
         "type": "local/cloud",
         "url": os.getenv("ARANGODB_URL", "http://localhost:8529"),
         "user": os.getenv("ARANGODB_USER", "root"),
-        "password": os.getenv("ARANGODB_PASSWORD", "rootpassword"),
+        "password": os.getenv("ARANGODB_PASSWORD", ""),
         "db_name": "benchmark_db",
         "tier": "Docker (Capped)",
         "specs": "0.5 vCPU, 256 MB RAM, Multi-Model (AQL)",
